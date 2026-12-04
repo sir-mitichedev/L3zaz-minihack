@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="HackMate — find your team for hackathons, miniathons and buildathons." />
+    <script>
+      try {
+        var t = localStorage.getItem('hackmate_theme');
+        if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.dataset.theme = t;
+      } catch (e) { document.documentElement.dataset.theme = 'light'; }
+    </script>
+    <title>HackMate — find your team</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <div id="root">
+      <!-- Visible only if the app did not start. React replaces this once it runs. -->
+      <div style="font-family:system-ui,sans-serif;max-width:520px;margin:15vh auto;padding:0 24px;line-height:1.6">
+        <h1 style="margin:0 0 8px">HackMate isn’t running yet</h1>
+        <p>This page is only the template. Don’t open <code>index.html</code> by double-click or Live Server.</p>
+        <p>In a terminal, inside the <code>web</code> folder, run:</p>
+        <pre style="background:#f1f1f8;padding:12px;border-radius:8px">npm install\nnpm run dev</pre>
+        <p>Then open the address it prints (usually <code>http://localhost:5173</code>). Needs Node 20.19+ or 22.12+.</p>
+      </div>
+    </div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

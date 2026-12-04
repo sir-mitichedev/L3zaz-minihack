@@ -1,0 +1,68 @@
+/* Design tokens — split-complementary palette (indigo base, amber accent, mint success).
+   Change a value here and the whole app updates. Keep in sync with the Figma styles. */
+:root {
+  --indigo-700: #3a2fb8;
+  --primary: #5b4be8;
+  --primary-hover: #4e3fd6;
+  --primary-disabled: #9a90f2;
+  --violet-500: #8b6cff;
+  --amber: #ffb547;
+  --amber-light: #ffd27a;
+  --mint: #1fb88a;
+  --mint-text: #117a5b;
+
+  --err: #c9202c;
+  --err-bg: #fff5f5;
+  --warn-text: #8a5200;
+  --warn-icon: #c77700;
+  --warn-bg: #fff6e5;
+
+  --ink: #14142b;
+  --muted: #6b6b8a;
+  --border: #d5d5e8;
+  --surface: #f6f6fc;
+  --track: #e4e4f0;
+  --white: #ffffff;
+  --bg: #ffffff;
+  --link: #5b4be8;
+  --hero-from: #3a2fb8;
+  --hero-to: #8b6cff;
+  --hero-stop: 100%;
+  --pill-from: #ffb547;
+  --pill-to: #ffd27a;
+  --card: #ffffff;
+
+  --font-display: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+
+  --radius-input: 10px;
+  --radius-btn: 12px;
+  --focus-ring: 0 0 0 3px rgb(91 75 232 / 0.3);
+}
+
+/* Night mode — from the Figma "black" frames: neutral charcoal panel, deep indigo-to-charcoal hero, wine-red pills. */
+:root[data-theme='dark'] {
+  --bg: #1a1a1d;
+  --card: #222226;
+  --surface: #26262b;
+  --border: #3b3b44;
+  --track: #34343c;
+  --ink: #f4f4f8;
+  --muted: #a3a3b8;
+  --link: #a99dff;
+  --primary: #5b4be8;
+  --primary-hover: #6c5df0;
+  --primary-disabled: #4a4296;
+  --mint-text: #4fe0b0;
+  --err: #ff7b84;
+  --err-bg: #2c1a1d;
+  --warn-text: #ffc46b;
+  --warn-bg: #2b2418;
+  --hero-from: #0b0033;
+  --hero-to: #272520;
+  --hero-stop: 77%;
+  --pill-from: #8a1424;
+  --pill-to: #3a2f26;
+  --focus-ring: 0 0 0 3px rgb(169 157 255 / 0.4);
+  color-scheme: dark;
+}
