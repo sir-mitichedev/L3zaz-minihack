@@ -63,7 +63,7 @@ HackMate is a single place where team formation is **visible, filterable and fas
 | **REST API (JSON)**      | Follows [`docs/BACKEND_CONTRACT.md`](docs/BACKEND_CONTRACT.md): auth, events, teams, people                                                                  |
 | **Token authentication** | The frontend sends `Authorization: Bearer <token>` on every request                                                                                          |
 
-> Backend framework and libraries: _add yours here (for example Node.js, Express, Mongoose, JWT, bcrypt)._
+> Backend framework and libraries: Node.js, Express, Mongoose, JWT, bcrypt.
 
 ### Design, tooling and hosting
 
@@ -106,19 +106,24 @@ Suggested collections; adapt to what the backend actually stores:
 
 ```
 hackmate/
-├── HackMate.html             single-file build, works by double-click
+├── index.html                single-file build, works by double-click
 ├── web/                      React frontend
 │   ├── public/
 │   └── src/
 │       ├── api/              all backend communication (http, auth, hackmate, mocks)
 │       ├── context/          AuthContext (user), ThemeContext (day/night)
-│       ├── pages/            Login, Signup, ForgotPassword, ResetPassword, Home
-│       ├── components/       Button, TextField, Banner, ... and home/ (cards, modal)
-│       ├── data/seed.ts      demo events, teams and people
+│       ├── pages/            Login, Signup, ChooseRole, Home
+│       ├── components/       Button, TextField, Banner, ... and home/ (TeamCard, CreateTeamModal)
 │       ├── lib/              validation rules
 │       └── styles/           tokens.css (colors), global.css, app.css
-├── api/                      backend (MongoDB)
-├── docs/BACKEND_CONTRACT.md  the agreement between frontend and backend
+├── api/                      Express + MongoDB backend
+│   ├── config/               db.js (MongoDB connection)
+│   ├── controllers/          userController.js, teamController.js
+│   ├── middleware/           authMiddleware.js (JWT verification)
+│   ├── models/               User.js, team.js
+│   ├── routes/               userRoute.js, teamRoute.js
+│   └── src/                  index.js (server entry point)
+├── docs/BACKEND_CONTRACT.md  API contract reference
 └── .github/workflows/        ci.yml (build check), pages.yml (deploy demo)
 ```
 
@@ -144,14 +149,30 @@ npm run dev            # opens http://localhost:5173
 npm run build:single   # rebuilds the double-click file
 ```
 
-**With the real backend:** start the API on port 8000, set `VITE_USE_MOCK=false` in `web/.env`, then restart `npm run dev`. In development, `/api/*` is proxied to the backend, so no CORS setup is needed.
+**With the real backend:**
+
+1. Start the backend (`api/`) on port `5000`:
+   ```bash
+   cd api
+   npm install
+   # create api/.env with MONGO_URI, PORT=5000, JWT_SECRET, FRONTEND_URL=http://localhost:5173
+   npm run dev
+   ```
+2. In `web/.env`, set:
+   ```env
+   VITE_USE_MOCK=false
+   VITE_API_URL=/api
+   VITE_PROXY_TARGET=http://localhost:5000
+   ```
+3. Restart `npm run dev` inside `web/`. In development, `/api/*` is proxied to `http://localhost:5000`, so no CORS setup is needed. (If the backend is offline, the frontend automatically falls back to local demo mode.)
+
+> **Note for reviewers:** `api/.env` is excluded from Git for security. To test the real backend locally, create `api/.env` with your own `MONGO_URI` (local MongoDB or MongoDB Atlas), `PORT=5000`, any `JWT_SECRET`, and `FRONTEND_URL=http://localhost:5173`.
 
 ### Connecting the frontend and the MongoDB backend
 
-1. The backend implements the endpoints in [`docs/BACKEND_CONTRACT.md`](docs/BACKEND_CONTRACT.md), with errors shaped as `{ "code": "...", "message": "..." }`.
-2. The frontend turns each error `code` into the right screen (for example `INVALID_PASSWORD` shows a red field, `NETWORK_ERROR` shows a banner with Retry).
-3. In production set `VITE_API_URL=https://<backend-host>/api` for the frontend, and `FRONTEND_URL` on the backend so CORS allows it.
-4. Keep the MongoDB connection string in an environment variable on the backend (never in the repository).
+1. The backend (`api/`) exposes `/api/users` (`register`, `login`, `role`, `me`), `/api/teams` (create, list, join request, accept/refuse), and `/api/health`.
+2. In production, set `VITE_API_URL=https://<backend-host>/api` for the frontend, and `FRONTEND_URL` on the backend so CORS allows it.
+3. Keep the MongoDB connection string (`MONGO_URI`) and `JWT_SECRET` in `api/.env` on the backend (never commit `.env` to the repository).
 
 ---
 
@@ -171,6 +192,6 @@ npm run build:single   # rebuilds the double-click file
 
 ## Team
 
-**sir-mitichedev** `shark_56_` : Backend developement, Front-Backend integration.
-**SuperNova2D** `jalil_z7` : Frontend and design.
-**abdourhd** `.senzaku` : Frontend and design.
+- **sir-mitichedev** `shark_56_` : Backend development, Front-Backend integration.
+- **SuperNova2D** `jalil_z7` : Frontend and design.
+- **abdourhd** `.senzaku` : Frontend and design.
