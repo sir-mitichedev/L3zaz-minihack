@@ -31,6 +31,7 @@
   --pill-from: #ffb547;
   --pill-to: #ffd27a;
   --card: #ffffff;
+  --event-dot: #ffb547;
 
   --font-display: 'Space Grotesk', 'Inter', system-ui, sans-serif;
   --font-body: 'Inter', system-ui, sans-serif;
@@ -63,6 +64,7 @@
   --hero-stop: 77%;
   --pill-from: #8a1424;
   --pill-to: #3a2f26;
+  --event-dot: #8a1424;
   --focus-ring: 0 0 0 3px rgb(169 157 255 / 0.4);
   color-scheme: dark;
 }

@@ -11,12 +11,12 @@ Test account: **`demo@hackmate.dev`** / **`demo1234`** (the login page has a "Fi
 
 ## Tech
 
-| Layer    | Choice |
-|----------|--------|
-| Frontend | React 19, TypeScript, Vite, React Router (hash routes), plain CSS with design tokens |
-| Backend  | In `api/` (see [`docs/BACKEND_CONTRACT.md`](docs/BACKEND_CONTRACT.md)) |
+| Layer    | Choice                                                                                           |
+| -------- | ------------------------------------------------------------------------------------------------ |
+| Frontend | React 19, TypeScript, Vite, React Router (hash routes), plain CSS with design tokens             |
+| Backend  | In `api/` (see [`docs/BACKEND_CONTRACT.md`](docs/BACKEND_CONTRACT.md))                           |
 | Hosting  | Any static host for the frontend (GitHub Pages, Vercel, Netlify), Render/Railway for the backend |
-| CI       | GitHub Actions: type-check + build on every push, optional deploy to GitHub Pages |
+| CI       | GitHub Actions: type-check + build on every push, optional deploy to GitHub Pages                |
 
 ## Repository layout
 

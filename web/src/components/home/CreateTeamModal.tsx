@@ -72,7 +72,7 @@ export function CreateTeamModal({ onClose, onCreate }: Props) {
           </div>
           <div className="modal__actions">
             <button type="button" className="btn btn--outline btn--sm" onClick={onClose}>Cancel</button>
-            <Button type="submit" loading={loading} className="btn--sm-fixed">{loading ? 'Creating…' : 'Create team'}</Button>
+            <Button type="submit" loading={loading} className="btn--sm-fixed btn--create-team">{loading ? 'Creating…' : 'Create team'}</Button>
           </div>
         </form>
       </div>

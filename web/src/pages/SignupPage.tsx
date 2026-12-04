@@ -77,7 +77,7 @@ export default function SignupPage() {
       <h1>Create your account</h1>
       <p className="lead">You’ll choose Lead or Member right after this step.</p>
 
-      <form onSubmit={submit} noValidate>
+      <form className="auth-form--signup" onSubmit={submit} noValidate>
         <TextField label="Full name" type="text" autoComplete="name" placeholder="Enter your full name"
           value={name} onChange={(v) => { setName(v); clear('name') }} error={errors.name} />
         <TextField label="Discord username" type="text" autoComplete="username" placeholder="Enter your Discord username"

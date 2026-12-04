@@ -150,7 +150,7 @@ export default function HomePage() {
             </ul>
           </div>
           {user.role === 'lead' && (
-            <button type="button" className="btn btn--amber" onClick={() => setModal(true)}>
+            <button type="button" className="btn btn--amber btn--create-team" onClick={() => setModal(true)}>
               <Icon name="plus" size={18} /> Create a team
             </button>
           )}
@@ -205,7 +205,7 @@ export default function HomePage() {
             <p>{user.role === 'lead' ? 'Create your first team to start receiving requests.' : 'Try clearing your search or check back soon.'}</p>
             <div className="empty__actions">
               {query && <button type="button" className="btn btn--outline btn--sm" onClick={() => setQuery('')}>Clear search</button>}
-              {user.role === 'lead' && <button type="button" className="btn btn--solid btn--sm" onClick={() => setModal(true)}>Create a team</button>}
+              {user.role === 'lead' && <button type="button" className="btn btn--solid btn--sm btn--create-team" onClick={() => setModal(true)}>Create a team</button>}
             </div>
           </div>
         )}
