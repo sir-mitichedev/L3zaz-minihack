@@ -4,8 +4,6 @@
 
 HackMate connects builders who want to compete with teams that need their skills. Browse upcoming events, see which teams still have open spots and which roles they need, request to join, or create your own team in under a minute.
 
-> Try it now, no install: double-click [`HackMate.html`](HackMate.html).
-> Test account: `demo@hackmate.dev` / `demo1234` (the login page has a "Fill it in" button).
 
 ---
 
