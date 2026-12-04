@@ -22,7 +22,7 @@ export default function HomePage() {
   const [failed, setFailed] = useState(false)
   const [busy, setBusy] = useState<string | null>(null)
   const [modal, setModal] = useState(false)
-  const [switchModal, setSwitchModal] = useState(false)
+  const [switchTarget, setSwitchTarget] = useState<Role | null>(null)
   const [switching, setSwitching] = useState(false)
   const [selectedMember, setSelectedMember] = useState<TeamUser | null>(null)
   const [demoMode, setDemoMode] = useState(false)
@@ -89,13 +89,15 @@ export default function HomePage() {
   const nextRole: Role = user.role === 'lead' ? 'member' : 'lead'
 
   async function handleSwitchRole() {
+    if (!switchTarget) return
+    const target = switchTarget
     setSwitching(true)
     try {
-      await selectRole(nextRole)
+      await selectRole(target)
+      setSwitchTarget(null)
       await load()
-      setTab(nextRole === 'lead' ? 'mine' : 'all')
-      setSwitchModal(false)
-      setToast(`Switched to ${nextRole}. Previous team data cleared.`)
+      setTab(target === 'lead' ? 'mine' : 'all')
+      setToast(`Switched to ${target}. Previous team data cleared.`)
     } catch {
       setToast('Couldn’t switch role. Check your connection.')
     } finally {
@@ -127,7 +129,7 @@ export default function HomePage() {
           <span className="app-bar__user">
             {user.name} · <strong>{user.role}</strong>
           </span>
-          <Button variant="outline" className="btn--sm-fixed" onClick={() => setSwitchModal(true)}>
+          <Button variant="outline" className="btn--sm-fixed" onClick={() => setSwitchTarget(nextRole)}>
             Switch to {nextRole}
           </Button>
           <Button variant="outline" className="btn--sm-fixed" onClick={logout}>Log out</Button>
@@ -213,24 +215,24 @@ export default function HomePage() {
 
       {modal && <CreateTeamModal onClose={() => setModal(false)} onCreate={handleCreateTeam} />}
 
-      {switchModal && (
-        <div className="modal-backdrop" onMouseDown={(e) => e.target === e.currentTarget && setSwitchModal(false)}>
+      {switchTarget && (
+        <div className="modal-backdrop" onMouseDown={(e) => e.target === e.currentTarget && setSwitchTarget(null)}>
           <div className="modal" role="dialog" aria-modal="true" aria-labelledby="sr-title">
             <div className="modal__head">
-              <h2 id="sr-title">Switch to {nextRole}?</h2>
-              <button type="button" className="icon-btn" onClick={() => setSwitchModal(false)} aria-label="Close">
+              <h2 id="sr-title">Switch to {switchTarget}?</h2>
+              <button type="button" className="icon-btn" onClick={() => setSwitchTarget(null)} aria-label="Close">
                 <Icon name="close" size={18} />
               </button>
             </div>
             <p className="card__blurb">
-              {user.role === 'member'
+              {switchTarget === 'lead'
                 ? 'Switching to Team Lead will remove you from all joined teams and cancel all your pending join requests.'
                 : 'Switching to Team Member will delete all teams you created and clear their pending requests.'}
             </p>
             <div className="modal__actions">
-              <button type="button" className="btn btn--outline btn--sm" onClick={() => setSwitchModal(false)}>Cancel</button>
+              <button type="button" className="btn btn--outline btn--sm" onClick={() => setSwitchTarget(null)}>Cancel</button>
               <Button type="button" loading={switching} className="btn--sm-fixed" onClick={handleSwitchRole}>
-                {switching ? 'Switching…' : `Yes, switch to ${nextRole}`}
+                {switching ? 'Switching…' : `Yes, switch to ${switchTarget}`}
               </Button>
             </div>
           </div>

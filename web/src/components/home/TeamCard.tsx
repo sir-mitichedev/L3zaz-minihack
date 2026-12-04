@@ -11,8 +11,8 @@ interface Props {
 }
 
 export function TeamCard({ team, currentUser, busy, onSendRequest, onHandleRequest, onViewProfile }: Props) {
-  const isOwner = team.lead?._id === currentUser.id
   const isLead = currentUser.role === 'lead'
+  const isOwner = isLead && team.lead?._id === currentUser.id
   const isMember = team.members.some((m) => m._id === currentUser.id)
   const isRequested = team.requests.some((r) => r._id === currentUser.id)
 

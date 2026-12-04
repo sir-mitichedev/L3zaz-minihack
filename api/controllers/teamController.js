@@ -27,7 +27,7 @@ const createTeam = async (req, res) => {
     }
 };
 
-// Get all teams
+// Get all teams (ghir leaders)
 const getTeams = async (req, res) => {
     try {
         const teams = await Team.find()

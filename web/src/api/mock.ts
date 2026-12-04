@@ -1,4 +1,5 @@
 import { ApiError } from './errors'
+import { TEAMS_KEY } from './mockData'
 import type { AuthResponse, LoginPayload, Role, SignupPayload, User } from '../types'
 
 interface StoredUser extends User { password: string }
@@ -58,7 +59,7 @@ export const mockApi = {
     if (idx === -1) throw new ApiError('UNAUTHORIZED', 'User not found', 401)
     const prev = list[idx]
     if (prev.role && prev.role !== role) {
-      const rawTeams = localStorage.getItem('hackmate_mock_teams')
+      const rawTeams = localStorage.getItem(TEAMS_KEY)
       if (rawTeams) {
         const teams = JSON.parse(rawTeams) as Array<{ lead?: { _id: string }; members: Array<{ _id: string }>; requests: Array<{ _id: string }> }>
         const cleaned = teams
@@ -68,7 +69,7 @@ export const mockApi = {
             members: t.members.filter((m) => m._id !== prev.id),
             requests: t.requests.filter((r) => r._id !== prev.id),
           }))
-        localStorage.setItem('hackmate_mock_teams', JSON.stringify(cleaned))
+        localStorage.setItem(TEAMS_KEY, JSON.stringify(cleaned))
       }
     }
     list[idx] = { ...prev, role }

@@ -1,7 +1,8 @@
 import { ApiError } from './errors'
 import type { NewTeam, Team, TeamUser, User } from '../types'
 
-const KEY = 'hackmate_mock_teams_v2'
+export const TEAMS_KEY = 'hackmate_mock_teams_v2'
+const KEY = TEAMS_KEY
 const delay = (ms = 250) => new Promise((r) => setTimeout(r, ms))
 const asTeamUser = (u: User): TeamUser => ({ _id: u.id, name: u.name, discord_username: u.discord_username, skills: u.skills })
 
