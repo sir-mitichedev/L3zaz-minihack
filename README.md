@@ -25,15 +25,14 @@ HackMate is a single place where team formation is **visible, filterable and fas
 | -------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
 | "Which team needs my skills?"    | A **Teams** tab showing the roles each team still needs and how many spots are left. One click to **request to join**. |
 | "I have an idea but need people" | **Create a team**: choose the event, describe the idea, pick the roles you need and the team size.                     |
-| "Who is available?"              | A **People** tab with skills, role and event interests. One click to **invite** someone to your team.                  |
 | "Too many results"               | Search and filters by event type (hackathon, miniathon, buildathon).                                                   |
 | "I'm working at night"           | **Day and night mode**, saved between visits.                                                                          |
 
 ### Main features
 
-- Sign up, log in, **forgot / reset password**, with clear error states (wrong password, account not found, network error, too many attempts, weak password, expired link)
+- Sign up, log in, with clear error states (wrong password, account not found, network error, too many attempts, weak password, expired link)
 - Main page with **Events, Teams and People** tabs, search and filters
-- Create a team, request to join, invite a builder, cancel either at any time
+- Create a team, request to join, cancel either at any time
 - Responsive layout (desktop and phone), accessible forms (labels, keyboard, focus rings, readable contrast)
 - Works **without a backend** in demo mode, so the project can always be shown to the jury
 
